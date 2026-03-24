@@ -6,6 +6,7 @@ use App\Models\UnidadesModel;
 
 class UnidadesController extends BaseController
 {
+    
     protected $unidades;
 
     public function __construct()
@@ -23,6 +24,7 @@ class UnidadesController extends BaseController
         return view('header')
         .view('unidades/lista', $datos)
         .view('footer');
+
     }// final del index
 
     public function registrar(){
@@ -58,17 +60,18 @@ class UnidadesController extends BaseController
 
     } // final guardar
 
-    public function editar($id):string{
-        $unidad = $this->unidades->where('id',$id)->first();
-        $datos = [
-            'titulo' => 'Modificar Unidades',
+    public function editar($id){
+        $unidad = $this->unidades->find($id);
+        $datos=[
+            'titulo' => 'Editar Unidades',
             'unidad' => $unidad
         ];
+
         return view('header')
         .view('unidades/editar', $datos)
         .view('footer');
 
-    } //final de editar
+    } // final editar
 
     public function modificar(){
         $id = $this->request->getPost('id');
@@ -119,6 +122,25 @@ class UnidadesController extends BaseController
         ]);
 
         return redirect()->to(site_url('unidades'));
+    }
+
+    public function eliminadas(){
+        $unidades = $this->unidades->where('estado', 0)->findAll();
+        $datos=[
+            'titulo' => 'Unidades Eliminadas',
+            'unidades' => $unidades
+        ];
+        return view('header')
+        .view('unidades/eliminado', $datos)
+        .view('footer');
+    }
+
+    public function activar($id){
+        $this->unidades->update($id,[
+            'estado' => 1
+        ]);
+
+        return redirect()->to(site_url('unidades/eliminadas'));
     }
 
 }// Final del controlador

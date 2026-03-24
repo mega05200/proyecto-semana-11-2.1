@@ -4,7 +4,9 @@
           <h1 class="mt-4"><?php echo $titulo;?></h1> 
           <div>
             <p>
-                <a href="<?= site_url('unidades/registrar') ?>" class="btn btn-info">Registrar</a>            </p>
+                <a href="<?= site_url('unidades/registrar') ?>" class="btn btn-info">Registrar</a>
+                <a href="<?= site_url('unidades/eliminadas') ?>" class="btn btn-secondary">Ver eliminadas</a>
+            </p>
           </div>           
             <div class="card mb-4">
                 <div class="card-header">
@@ -22,12 +24,14 @@
                                         <th>Opciones</th>
                                     </tr>
                                 </thead>
+
                                 <tbody>
                                     <?php foreach($unidades as $unidad) {?>
                                     <tr>
                                         <td><?php echo $unidad['id']?></td>
                                         <td><?php echo $unidad['nombre']?></td>
                                         <td><?php echo $unidad['siglas']?></td>
+
                                         <td>
                                             <a href="<?= site_url('unidades/editar/') ?><?php echo $unidad['id']; ?>"
                                             class="btn btn-warning"><i class="fas fa-pencil-alt"></i></a>
@@ -39,12 +43,14 @@
 
                                     <?php }?>
                                 </tbody>
+
                             </table>
                         </div>        
                     </div>
             </div>
         </div>
     </main>
+
 <div class="modal fade" id="modal-confirma" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
